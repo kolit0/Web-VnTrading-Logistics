@@ -2,25 +2,33 @@
 import { Picture } from 'astro:assets';
 import heroLogisticsImg from '../../assets/images/hero-logistics-hub.png';
 import ActionButton from '../ui/ActionButton.astro';
-import KpiCell from '../ui/KpiCell.astro';
+import EyebrowTag from '../ui/EyebrowTag.astro';
+import HeroTelemetryDeck from '../motion/HeroTelemetryDeck';
+import HeroTradeCanvas from '../motion/HeroTradeCanvas';
 import { dictionary } from '../../i18n/dictionary';
 
 const h = dictionary.es.hero;
 ---
 
-<section class="vn-hero" aria-labelledby="hero-heading">
-  <div class="vn-container">
+<section id="hero-section" class="vn-hero">
+  <HeroTradeCanvas client:idle />
+
+  <div class="vn-container vn-hero__container">
     <div class="vn-hero__grid">
       <div class="vn-hero__left">
-        <h1 id="hero-heading" tabindex="-1" class="vn-hero__title" data-hero-stagger style="--stagger: 0;" data-i18n="hero.title">
+        <div data-hero-enter>
+          <EyebrowTag code={h.eyebrow} i18nKey="hero.eyebrow" />
+        </div>
+
+        <h1 id="hero-heading" class="vn-hero__title" data-i18n="hero.title">
           {h.title}
         </h1>
 
-        <p id="hero-lead" class="vn-hero__lead" data-hero-stagger style="--stagger: 1;" data-i18n="hero.lead">
+        <p id="hero-lead" class="vn-hero__lead" data-hero-enter data-i18n="hero.lead">
           {h.lead}
         </p>
 
-        <div class="vn-hero__actions" data-hero-stagger style="--stagger: 2;">
+        <div class="vn-hero__actions" data-hero-enter>
           <ActionButton
             href="#emergencias-rfq"
             variant="primary-cobalt"
@@ -35,42 +43,19 @@ const h = dictionary.es.hero;
           />
         </div>
 
-        <div class="vn-kpi-strip" data-hero-stagger style="--stagger: 3;">
-          <KpiCell
-            metric={h.kpi1.metric}
-            label={h.kpi1.label}
-            detail={h.kpi1.detail}
-            metricKey="hero.kpi1.metric"
-            labelKey="hero.kpi1.label"
-            detailKey="hero.kpi1.detail"
-          />
-          <KpiCell
-            metric={h.kpi2.metric}
-            label={h.kpi2.label}
-            detail={h.kpi2.detail}
-            metricKey="hero.kpi2.metric"
-            labelKey="hero.kpi2.label"
-            detailKey="hero.kpi2.detail"
-          />
-          <KpiCell
-            metric={h.kpi3.metric}
-            label={h.kpi3.label}
-            detail={h.kpi3.detail}
-            metricKey="hero.kpi3.metric"
-            labelKey="hero.kpi3.label"
-            detailKey="hero.kpi3.detail"
-          />
+        <div data-hero-enter>
+          <HeroTelemetryDeck mode="kpis" initialLang="es" client:idle />
         </div>
       </div>
 
       <div class="vn-hero__right">
-        <div class="vn-hero__viewport">
+        <div class="vn-hero__frame" data-aperture-frame>
           <div class="vn-hero__media-wrap">
             <Picture
               src={heroLogisticsImg}
               formats={['avif', 'webp']}
               widths={[480, 768, 1024, 1280]}
-              sizes="(max-width: 1023px) 100vw, 44vw"
+              sizes="(max-width: 1023px) 100vw, 45vw"
               width={1280}
               height={1024}
               loading="eager"
@@ -80,25 +65,13 @@ const h = dictionary.es.hero;
               class="vn-hero__img"
             />
           </div>
+          <div class="vn-hero__cap">
+            <span class="vn-hero__cap-left" data-i18n="hero.capLeft">{h.capLeft}</span>
+            <span class="vn-hero__cap-right" data-i18n="hero.capRight">{h.capRight}</span>
+          </div>
         </div>
 
-        <aside class="vn-dossier" aria-label={h.dossierTitle}>
-          <p class="vn-dossier__title" data-i18n="hero.dossierTitle">{h.dossierTitle}</p>
-          <ul class="vn-dossier__steps">
-            <li class="vn-dossier__step">
-              <span class="vn-dossier__check" aria-hidden="true">✓</span>
-              <span data-i18n="hero.dossierStep1">{h.dossierStep1}</span>
-            </li>
-            <li class="vn-dossier__step">
-              <span class="vn-dossier__check" aria-hidden="true">✓</span>
-              <span data-i18n="hero.dossierStep2">{h.dossierStep2}</span>
-            </li>
-            <li class="vn-dossier__step">
-              <span class="vn-dossier__check" aria-hidden="true">●</span>
-              <span data-i18n="hero.dossierStep3">{h.dossierStep3}</span>
-            </li>
-          </ul>
-        </aside>
+        <HeroTelemetryDeck mode="dossier" initialLang="es" client:idle />
       </div>
     </div>
   </div>

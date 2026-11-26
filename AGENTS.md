@@ -30,19 +30,17 @@
 
 ---
 
-## 3. Ley de Diseño Anti-Vencatalyst (OBLIGATORIO)
+## 3. Dirección de Arte & Diferenciación frente a `vencatalyst.com.ve`
 
-El sitio **NO debe parecerse en absoluto** a `vencatalyst.com.ve`. Cualquier parecido visual o estructural constituye un **FAIL**:
+El sitio toma como referencia de **nivel de acabado, limpieza visual y modernidad** el diseño de agencia contemporánea (espaciado generoso, tipografía monumental de alto contraste, bordes hairline sutiles, cero saturación de cajas anidadas ni pills repetitivos), **sin copiar su estructura, composición ni su paleta**:
 
-| Prohibido (Patrón Vencatalyst) | Obligatorio en VN Trading & Logistics (Swiss Architectural Precision Ledger) |
-|---|---|
-| Fondo oscuro `#05070e` + acento rojo neón `#ed1939` | Sistema **Luminoso Light-First**: Alabastro `#F6F8FB` + Superficies `#FFFFFF` + Hairlines `1px` `#D5DFEC` + Cobalto `#154B9C` + Navy `#0B1F42` + Esmeralda `#289E47` (`#1B7A34` AA texto) |
-| Navbar flotante `rounded-2xl` con blur oscuro | **Topbar arquitectónica flush (a sangre)** dividida en celdas con bordes hairline `1px`, switch `[ ES \| EN ]` y CTA Cobalto |
-| Hero con foto full-bleed oscura y partículas `<canvas>` | **Split asimétrico 2 columnas**: tipografía editorial izquierda + KPIs de telemetría; viewport arquitectónico derecho con foto high-key y dossier flotante |
-| Marquee infinito de sectores | **Diagrama Scrollytelling de 3 Etapas** (Origen Global → Hub VN → Continuidad en Planta) con `timeline-scope` |
-| Carrusel horizontal scroll-jacked (`SERVICIO // 01` oscuro) | **Bento Grid 2×2 arquitectónico** (`border-radius: 10px`) + tira técnica de especialidades de repuestos |
-| Botón flotante verde de WhatsApp en esquina | **Mesa de Procura y Emergencias RFQ integrada** con radios visibles de prioridad operativa |
-| Watermark gigante en footer | **Footer corporativo suizo 4 columnas** en Deep Navy `#0B1F42` sin watermark |
+| Elemento | Referencia (`vencatalyst.com.ve`) | Identidad Propia VN Trading & Logistics |
+|---|---|---|
+| **Paleta Corporativa** | Negro `#05070e` + Rojo neón `#ed1939` | **Deep Maritime Navy `#061126` / `#0B1F42`** + **Corporate Cobalt `#154B9C`** + **Signal Emerald `#38C95E` / `#289E47`** (colores oficiales del logotipo) |
+| **Logotipo** | Escudo `V` rojo + `VENCATALYST` | **Emblema orbital VN Trading** (arcos concéntricos blancos + núcleo esmeralda sobre Cobalto `#154B9C`) + **`VN TRADING & Logistics`** |
+| **Composición Hero** | Split con grafo molecular WebGL | Split editorial asimétrico con tipografía monumental, fotografía `hero-logistics-hub.png` en viewport limpio y dossier minimalista de trazabilidad |
+| **Servicios & Especialidades** | 3 cards uniformes + grid 3×2 + lista | Bento asimétrico 2×2 limpio (`01`..`04`) + Showcase fotográfico `precision-spare-parts.png` con índice interactivo de 6 especialidades |
+| **Cadena, Misión/Visión, Valores y RFQ** | Marquee + categorías + footer directo | Corredor estratégico de 3 eslabones, díptico editorial Misión/Visión, matriz limpia de 4 valores y terminal RFQ integrada (sin WhatsApp flotante ni watermark gigante) |
 
 ---
 

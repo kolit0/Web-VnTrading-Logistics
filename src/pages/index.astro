@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Topbar from '../components/sections/Topbar.astro';
+import SideRouteNav from '../components/sections/SideRouteNav.astro';
 import MobileDrawer from '../components/sections/MobileDrawer.astro';
 import HeroSection from '../components/sections/HeroSection.astro';
+import CapabilitiesRibbon from '../components/sections/CapabilitiesRibbon.astro';
 import SupplyCorridorSection from '../components/sections/SupplyCorridorSection.astro';
 import ServicesBentoSection from '../components/sections/ServicesBentoSection.astro';
 import MissionVisionSection from '../components/sections/MissionVisionSection.astro';
@@ -13,10 +15,13 @@ import CorporateFooter from '../components/sections/CorporateFooter.astro';
 
 <BaseLayout>
   <Topbar />
+  <SideRouteNav />
   <MobileDrawer />
 
   <main id="main-content">
+    <div id="main-focus" tabindex="-1"></div>
     <HeroSection />
+    <CapabilitiesRibbon />
     <SupplyCorridorSection />
     <ServicesBentoSection />
     <MissionVisionSection />
@@ -29,12 +34,14 @@ import CorporateFooter from '../components/sections/CorporateFooter.astro';
   <script>
     import { initI18n } from '../scripts/i18n';
     import { initDrawer } from '../scripts/drawer';
-    import { initScrollFallbacks } from '../scripts/scroll-fallbacks';
     import { initRfqForm } from '../scripts/rfq-form';
+    import { initSpotlightAndPresets } from '../components/motion/SpotlightBentoEnhancer';
+    import { initMotionOrchestrator } from '../scripts/motion-orchestrator';
 
     initI18n();
     initDrawer();
-    initScrollFallbacks();
     initRfqForm();
+    initSpotlightAndPresets();
+    initMotionOrchestrator();
   </script>
 </BaseLayout>

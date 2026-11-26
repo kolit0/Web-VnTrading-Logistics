@@ -1,17 +1,19 @@
 ---
+import EyebrowTag from '../ui/EyebrowTag.astro';
 import ValueCrosshairCell from '../ui/ValueCrosshairCell.astro';
 import { dictionary } from '../../i18n/dictionary';
 
 const v = dictionary.es.values;
 ---
 
-<section id="valores" class="vn-section vn-section--canvas vn-section--deferred" aria-labelledby="values-heading">
+<section id="valores" class="vn-section vn-section--void vn-section--deferred">
   <div class="vn-container">
     <div class="vn-section-header">
+      <EyebrowTag code={v.eyebrow} i18nKey="values.eyebrow" />
       <h2 id="values-heading" class="vn-h2" data-i18n="values.title">{v.title}</h2>
     </div>
 
-    <div class="vn-values-matrix">
+    <div class="vn-values-matrix" data-stagger-group>
       <ValueCrosshairCell
         sla={v.v1.sla}
         title={v.v1.title}

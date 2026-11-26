@@ -9,6 +9,5 @@ const { code, i18nKey, class: className = '' } = Astro.props;
 ---
 
 <div class={`vn-eyebrow ${className}`}>
-  <span class="vn-eyebrow__dot" aria-hidden="true"></span>
   <span data-i18n={i18nKey}>{code}</span>
 </div>

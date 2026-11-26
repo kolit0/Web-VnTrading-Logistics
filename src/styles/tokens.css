@@ -1,60 +1,59 @@
 @layer tokens {
   :root {
-    color-scheme: light;
+    color-scheme: dark;
 
-    /* Tier 1: Primitives (Figma Collection 1:2) */
+    /* Tier 1: Framer Dark Maritime Navy & Brand Palette */
+    --vn-void: #060d1c;
+    --vn-elevated: #0b162d;
+    --vn-card: #0e1c38;
+    --vn-card-hover: #132548;
+
+    --vn-cobalt-800: #0c2c5d;
     --vn-cobalt-700: #0e3570;
     --vn-cobalt-600: #154b9c;
-    --vn-cobalt-500: #1e62c6;
-    --vn-cobalt-100: #e6effb;
-    --vn-cobalt-50: #f2f7fd;
-
-    --vn-navy-950: #07142b;
-    --vn-navy-900: #0b1f42;
-    --vn-navy-800: #132e5e;
+    --vn-cobalt-500: #256be0;
+    --vn-cobalt-300: #75a8fb;
+    --vn-cobalt-100: #dbe9fe;
 
     --vn-emerald-700: #1b7a34;
     --vn-emerald-600: #289e47;
     --vn-emerald-400: #38c95e;
-    --vn-emerald-50: #eaf8ee;
+    --vn-emerald-100: #d6f7df;
 
-    --vn-neutral-0: #ffffff;
-    --vn-neutral-50: #f6f8fb;
-    --vn-neutral-100: #edf2f9;
-    --vn-neutral-200: #d5dfec;
-    --vn-neutral-400: #7c8fa9;
-    --vn-neutral-600: #4a5e78;
-    --vn-neutral-700: #334760;
+    --vn-white: #ffffff;
+    --vn-slate-200: #c6d3e3;
+    --vn-slate-400: #93a5bf;
+    --vn-slate-500: #5b7399;
+    --vn-line-subtle: #1a2b4b;
+    --vn-line-cobalt: #234785;
 
-    --vn-status-urgent: #c93b2b;
-    --vn-status-urgent-bg: #fdf0ee;
+    --vn-status-urgent: #ff7b6b;
+    --vn-status-urgent-bg: #2a1216;
 
-    /* Tier 2: Semantic Tokens (Figma Collection 1:3) */
-    --color-bg-canvas: var(--vn-neutral-50);
-    --color-bg-surface: var(--vn-neutral-0);
-    --color-bg-subtle: var(--vn-neutral-100);
-    --color-bg-navy: var(--vn-navy-900);
+    /* Tier 2: Semantic Tokens */
+    --color-bg-canvas: var(--vn-void);
+    --color-bg-elevated: var(--vn-elevated);
+    --color-bg-surface: var(--vn-card);
+    --color-bg-surface-hover: var(--vn-card-hover);
     --color-bg-cobalt: var(--vn-cobalt-600);
-    --color-bg-emerald-tint: var(--vn-emerald-50);
-    --color-bg-cobalt-tint: var(--vn-cobalt-50);
+    --color-bg-cobalt-bright: var(--vn-cobalt-500);
 
-    --color-text-primary: var(--vn-navy-900);
-    --color-text-secondary: var(--vn-neutral-700);
-    --color-text-muted: var(--vn-neutral-600);
-    --color-text-on-dark: var(--vn-neutral-0);
-    --color-text-on-dark-muted: var(--vn-cobalt-100);
-    --color-text-brand-cobalt: var(--vn-cobalt-600);
-    --color-text-brand-emerald: var(--vn-emerald-700);
+    --color-text-primary: var(--vn-white);
+    --color-text-secondary: var(--vn-slate-200);
+    --color-text-muted: var(--vn-slate-400);
+    --color-text-on-accent: var(--vn-void);
+    --color-text-emerald: var(--vn-emerald-400);
+    --color-text-cobalt: var(--vn-cobalt-300);
 
-    --color-accent-emerald: var(--vn-emerald-600);
-    --color-accent-emerald-bright: var(--vn-emerald-400);
+    --color-accent-emerald: var(--vn-emerald-400);
+    --color-accent-emerald-deep: var(--vn-emerald-600);
+    --color-accent-cobalt: var(--vn-cobalt-500);
 
-    --color-border-hairline: var(--vn-neutral-200);
-    --color-border-control: var(--vn-neutral-400);
-    --color-border-brand: var(--vn-cobalt-600);
-    --color-border-on-dark: var(--vn-navy-800);
+    --color-border-hairline: var(--vn-line-subtle);
+    --color-border-cobalt: var(--vn-line-cobalt);
+    --color-border-control: var(--vn-slate-500);
 
-    /* Tier 3: Layout Spacing & Radii (Figma Collection 1:4) */
+    /* Tier 3: Spacing & Radii */
     --space-xs: 0.25rem;
     --space-sm: 0.5rem;
     --space-md: 0.75rem;
@@ -63,37 +62,34 @@
     --space-xl: 2rem;
     --space-2xl: 3rem;
     --space-3xl: 4rem;
-    --space-4xl: 5rem;
-    --space-section: clamp(4.5rem, 6vw, 7rem);
+    --space-section: clamp(4.5rem, 6.5vw, 6.75rem);
 
-    --radius-none: 0px;
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
     --radius-pill: 999px;
 
-    /* Typography Families & Fluid Ramp (max <= 2.5 * min per WCAG 1.4.4) */
+    /* Typography Families (Geometric Display + Editorial Sans — zero monospace) */
     --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
     --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-label: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
 
-    --text-hero: clamp(2.25rem, 1.45rem + 2.5vw, 3.75rem);
-    --text-h2: clamp(1.75rem, 1.25rem + 1.5vw, 2.625rem);
-    --text-h3: clamp(1.25rem, 1.15rem + 0.35vw, 1.375rem);
-    --text-lead: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+    --text-hero: clamp(2.35rem, 1.45rem + 2.75vw, 3.85rem);
+    --text-h2: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+    --text-h3: clamp(1.2rem, 1.1rem + 0.35vw, 1.375rem);
+    --text-lead: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
     --text-base: 1rem;
     --text-sm: 0.875rem;
     --text-eyebrow: 0.75rem;
-    --text-metric: clamp(1.75rem, 1.4rem + 1vw, 2.125rem);
 
-    /* Elevation (Figma Effect Styles) */
-    --shadow-card: 0 1px 2px rgb(11 31 66 / 0.04), 0 12px 32px -4px rgb(11 31 66 / 0.06);
-    --shadow-dossier: 0 20px 48px -8px rgb(11 31 66 / 0.14);
-    --shadow-cta: 0 8px 20px -4px rgb(21 75 156 / 0.24);
+    /* Elevation */
+    --shadow-card: 0 2px 6px rgb(3 8 20 / 0.35), 0 18px 40px -12px rgb(3 8 20 / 0.55);
+    --shadow-hero-frame: 0 28px 64px -16px rgb(3 8 20 / 0.7), 0 0 0 1px rgb(35 71 133 / 0.5);
+    --shadow-cta-cobalt: 0 10px 26px -6px rgb(37 107 224 / 0.48);
+    --shadow-cta-emerald: 0 10px 26px -6px rgb(56 201 94 / 0.38);
 
-    /* Color Space Interpolation Fallback Token */
     --in-oklab: ;
-    --header-height: 5rem;
+    --header-height: 4.75rem;
   }
 
   @supports (background: linear-gradient(in oklab, white, black)) {
@@ -105,21 +101,19 @@
   @media (forced-colors: active) {
     :root {
       --color-bg-canvas: Canvas;
+      --color-bg-elevated: Canvas;
       --color-bg-surface: Canvas;
-      --color-bg-subtle: Canvas;
-      --color-bg-navy: Canvas;
+      --color-bg-surface-hover: Canvas;
       --color-bg-cobalt: Highlight;
       --color-text-primary: CanvasText;
       --color-text-secondary: CanvasText;
       --color-text-muted: CanvasText;
-      --color-text-on-dark: HighlightText;
-      --color-text-on-dark-muted: CanvasText;
-      --color-text-brand-cobalt: LinkText;
-      --color-text-brand-emerald: CanvasText;
+      --color-text-on-accent: HighlightText;
+      --color-text-emerald: CanvasText;
+      --color-text-cobalt: LinkText;
       --color-border-hairline: CanvasText;
+      --color-border-cobalt: Highlight;
       --color-border-control: CanvasText;
-      --color-border-brand: Highlight;
-      --color-border-on-dark: CanvasText;
     }
   }
 }

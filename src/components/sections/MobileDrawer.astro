@@ -24,25 +24,25 @@ const t = dictionary.es.nav;
         </button>
       </div>
 
-      <nav class="vn-drawer__nav" aria-label="Navegación móvil">
-        <a href="#quienes-somos" class="vn-drawer__link">
+      <nav class="vn-drawer__nav" aria-label={t.mobileNavAriaLabel} data-i18n-aria="nav.mobileNavAriaLabel">
+        <a href="#quienes-somos" class="vn-drawer__link" aria-label={t.about} data-i18n-aria="nav.about">
           <span data-i18n="nav.about">{t.about}</span>
           <span aria-hidden="true">→</span>
         </a>
-        <a href="#cadena-suministro" class="vn-drawer__link">
-          <span data-i18n="nav.chain">{t.chain}</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="#servicios" class="vn-drawer__link">
+        <a href="#servicios" class="vn-drawer__link" aria-label={t.services} data-i18n-aria="nav.services">
           <span data-i18n="nav.services">{t.services}</span>
           <span aria-hidden="true">→</span>
         </a>
-        <a href="#mision-vision" class="vn-drawer__link">
+        <a href="#especialidades" class="vn-drawer__link" aria-label={t.specialties} data-i18n-aria="nav.specialties">
+          <span data-i18n="nav.specialties">{t.specialties}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#mision-vision" class="vn-drawer__link" aria-label={t.mission} data-i18n-aria="nav.mission">
           <span data-i18n="nav.mission">{t.mission}</span>
           <span aria-hidden="true">→</span>
         </a>
-        <a href="#valores" class="vn-drawer__link">
-          <span data-i18n="nav.values">{t.values}</span>
+        <a href="#emergencias-rfq" class="vn-drawer__link" aria-label={t.contact} data-i18n-aria="nav.contact">
+          <span data-i18n="nav.contact">{t.contact}</span>
           <span aria-hidden="true">→</span>
         </a>
       </nav>
@@ -58,6 +58,8 @@ const t = dictionary.es.nav;
         variant="primary-cobalt"
         label={t.cta}
         i18nKey="nav.cta"
+        ariaLabel={t.cta}
+        ariaI18nKey="nav.cta"
       />
     </div>
   </div>

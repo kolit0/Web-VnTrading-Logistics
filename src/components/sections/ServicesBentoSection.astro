@@ -1,32 +1,33 @@
 ---
 import { Picture } from 'astro:assets';
 import partsImg from '../../assets/images/precision-spare-parts.png';
+import EyebrowTag from '../ui/EyebrowTag.astro';
 import ServiceCard from '../ui/ServiceCard.astro';
-import ActionButton from '../ui/ActionButton.astro';
+import SparePartsBlueprintExplorer from '../motion/SparePartsBlueprintExplorer';
 import { dictionary } from '../../i18n/dictionary';
 
 const s = dictionary.es.services;
 ---
 
-<section id="servicios" class="vn-section vn-section--canvas" aria-labelledby="services-heading">
+<section id="servicios" class="vn-section vn-section--elevated">
   <div class="vn-container">
     <div class="vn-section-header">
+      <EyebrowTag code={s.eyebrow} i18nKey="services.eyebrow" />
       <h2 id="services-heading" class="vn-h2" data-i18n="services.title">{s.title}</h2>
       <p class="vn-lead" data-i18n="services.subtitle">{s.subtitle}</p>
     </div>
 
-    <div class="vn-services-grid">
+    <div class="vn-services-grid" data-stagger-group>
       <ServiceCard
         index={s.c1.index}
-        category={s.c1.category}
         title={s.c1.title}
         description={s.c1.desc}
         tags={[s.c1.t1, s.c1.t2, s.c1.t3]}
         actionLabel={s.c1.action}
+        rfqPreset="downtime"
         icon="brokerage"
         keys={{
           index: 'services.c1.index',
-          category: 'services.c1.category',
           title: 'services.c1.title',
           description: 'services.c1.desc',
           t1: 'services.c1.t1',
@@ -38,15 +39,14 @@ const s = dictionary.es.services;
 
       <ServiceCard
         index={s.c2.index}
-        category={s.c2.category}
         title={s.c2.title}
         description={s.c2.desc}
         tags={[s.c2.t1, s.c2.t2, s.c2.t3]}
         actionLabel={s.c2.action}
+        rfqPreset="spares"
         icon="parts"
         keys={{
           index: 'services.c2.index',
-          category: 'services.c2.category',
           title: 'services.c2.title',
           description: 'services.c2.desc',
           t1: 'services.c2.t1',
@@ -58,15 +58,14 @@ const s = dictionary.es.services;
 
       <ServiceCard
         index={s.c3.index}
-        category={s.c3.category}
         title={s.c3.title}
         description={s.c3.desc}
         tags={[s.c3.t1, s.c3.t2, s.c3.t3]}
         actionLabel={s.c3.action}
+        rfqPreset="raw"
         icon="raw"
         keys={{
           index: 'services.c3.index',
-          category: 'services.c3.category',
           title: 'services.c3.title',
           description: 'services.c3.desc',
           t1: 'services.c3.t1',
@@ -78,15 +77,14 @@ const s = dictionary.es.services;
 
       <ServiceCard
         index={s.c4.index}
-        category={s.c4.category}
         title={s.c4.title}
         description={s.c4.desc}
         tags={[s.c4.t1, s.c4.t2, s.c4.t3]}
         actionLabel={s.c4.action}
+        rfqPreset="logistics"
         icon="logistics"
         keys={{
           index: 'services.c4.index',
-          category: 'services.c4.category',
           title: 'services.c4.title',
           description: 'services.c4.desc',
           t1: 'services.c4.t1',
@@ -96,45 +94,30 @@ const s = dictionary.es.services;
         }}
       />
     </div>
+  </div>
+</section>
 
-    <aside class="vn-parts-strip" data-reveal aria-label={s.parts.eyebrow}>
-      <div class="vn-parts-strip__media">
-        <Picture
-          src={partsImg}
-          formats={['avif', 'webp']}
-          widths={[480, 768, 1024, 1280]}
-          sizes="(max-width: 895px) 100vw, 40vw"
-          width={1280}
-          height={960}
-          loading="lazy"
-          decoding="async"
-          alt={s.parts.imageAlt}
-          class="vn-parts-strip__img"
-        />
-      </div>
+<section id="especialidades" class="vn-section vn-section--void">
+  <div class="vn-container">
+    <div class="vn-section-header">
+      <EyebrowTag code={s.parts.eyebrow} i18nKey="services.parts.eyebrow" />
+      <h2 id="specialties-heading" class="vn-h2" data-i18n="services.parts.title">{s.parts.title}</h2>
+      <p class="vn-lead" data-i18n="services.parts.desc">{s.parts.desc}</p>
+    </div>
 
-      <div class="vn-parts-strip__body">
-        <h3 class="vn-service-card__title" data-i18n="services.parts.title">{s.parts.title}</h3>
-        <p style="color: var(--color-text-secondary);" data-i18n="services.parts.desc">{s.parts.desc}</p>
-
-        <ul class="vn-parts-strip__grid">
-          <li class="vn-parts-chip" data-i18n="services.parts.s1">{s.parts.s1}</li>
-          <li class="vn-parts-chip" data-i18n="services.parts.s2">{s.parts.s2}</li>
-          <li class="vn-parts-chip" data-i18n="services.parts.s3">{s.parts.s3}</li>
-          <li class="vn-parts-chip" data-i18n="services.parts.s4">{s.parts.s4}</li>
-          <li class="vn-parts-chip" data-i18n="services.parts.s5">{s.parts.s5}</li>
-          <li class="vn-parts-chip" data-i18n="services.parts.s6">{s.parts.s6}</li>
-        </ul>
-
-        <div>
-          <ActionButton
-            href="#emergencias-rfq"
-            variant="primary-cobalt"
-            label={s.parts.cta}
-            i18nKey="services.parts.cta"
-          />
-        </div>
-      </div>
-    </aside>
+    <SparePartsBlueprintExplorer initialLang="es" client:visible>
+      <Picture
+        src={partsImg}
+        formats={['avif', 'webp']}
+        widths={[480, 768, 1024, 1280]}
+        sizes="(max-width: 1023px) 100vw, 44vw"
+        width={1280}
+        height={960}
+        loading="lazy"
+        decoding="async"
+        alt={s.parts.imageAlt}
+        class="vn-parts-img"
+      />
+    </SparePartsBlueprintExplorer>
   </div>
 </section>

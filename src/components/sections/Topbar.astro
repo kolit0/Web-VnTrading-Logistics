@@ -7,17 +7,17 @@ const t = dictionary.es.nav;
 ---
 
 <header id="site-header" class="vn-header">
-  <div class="vn-header__grid">
-    <a href="#hero-heading" class="vn-header__brand-cell" aria-label="VN Trading and Logistics, LLC — Inicio">
-      <BrandLogo variant="light-header" />
+  <div class="vn-container vn-header__inner">
+    <a href="#main-focus" class="vn-header__brand" aria-label="VN Trading and Logistics, LLC">
+      <BrandLogo variant="header" decorative={true} />
     </a>
 
-    <nav class="vn-header__nav" aria-label="Navegación principal">
+    <nav class="vn-header__nav" aria-label={t.navAriaLabel} data-i18n-aria="nav.navAriaLabel">
       <a href="#quienes-somos" class="vn-header__nav-link" data-i18n="nav.about">{t.about}</a>
-      <a href="#cadena-suministro" class="vn-header__nav-link" data-i18n="nav.chain">{t.chain}</a>
       <a href="#servicios" class="vn-header__nav-link" data-i18n="nav.services">{t.services}</a>
+      <a href="#especialidades" class="vn-header__nav-link" data-i18n="nav.specialties">{t.specialties}</a>
       <a href="#mision-vision" class="vn-header__nav-link" data-i18n="nav.mission">{t.mission}</a>
-      <a href="#valores" class="vn-header__nav-link" data-i18n="nav.values">{t.values}</a>
+      <a href="#emergencias-rfq" class="vn-header__nav-link" data-i18n="nav.contact">{t.contact}</a>
     </nav>
 
     <div class="vn-header__actions">
@@ -28,7 +28,7 @@ const t = dictionary.es.nav;
 
       <ActionButton
         href="#emergencias-rfq"
-        variant="primary-cobalt"
+        variant="header-adaptive"
         label={t.cta}
         i18nKey="nav.cta"
         class="vn-header__cta"

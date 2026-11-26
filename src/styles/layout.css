@@ -1,12 +1,18 @@
 @layer layout {
   .vn-container {
-    inline-size: min(100% - 2.5rem, 85rem);
+    inline-size: min(100% - 2.5rem, 80rem);
     margin-inline: auto;
   }
 
   @media (min-width: 48rem) {
     .vn-container {
-      inline-size: min(100% - 5rem, 85rem);
+      inline-size: min(100% - 4.5rem, 80rem);
+    }
+  }
+
+  @media (min-width: 75rem) and (max-width: 92rem) {
+    .vn-container {
+      padding-inline-end: 3.5rem;
     }
   }
 
@@ -16,23 +22,12 @@
     position: relative;
   }
 
-  .vn-section--surface {
-    background-color: var(--color-bg-surface);
-  }
-
-  .vn-section--canvas {
+  .vn-section--void {
     background-color: var(--color-bg-canvas);
   }
 
-  /* Performance optimization for below-the-fold sections */
-  .vn-section--deferred {
-    content-visibility: auto;
-    contain-intrinsic-block-size: auto 42rem;
-  }
-
-  .vn-footer-deferred {
-    content-visibility: auto;
-    contain-intrinsic-block-size: auto 24rem;
+  .vn-section--elevated {
+    background-color: var(--color-bg-elevated);
   }
 
   .vn-section-header {
@@ -44,15 +39,15 @@
 
   .vn-h2 {
     font-size: var(--text-h2);
-    line-height: 1.1;
+    line-height: 1.12;
     letter-spacing: -0.025em;
     max-inline-size: 26ch;
   }
 
   .vn-lead {
     font-size: var(--text-lead);
-    line-height: 1.6;
+    line-height: 1.65;
     color: var(--color-text-secondary);
-    max-inline-size: 62ch;
+    max-inline-size: 60ch;
   }
 }

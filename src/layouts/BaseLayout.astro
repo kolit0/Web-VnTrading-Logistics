@@ -6,6 +6,7 @@ import '../styles/base.css';
 import '../styles/layout.css';
 import '../styles/components.css';
 import '../styles/motion.css';
+import BrandLogo from '../components/BrandLogo.astro';
 import { dictionary } from '../i18n/dictionary';
 
 const esMeta = dictionary.es.meta;
@@ -20,9 +21,9 @@ const schemaOrg = {
   areaServed: ['Americas', 'Global'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Industrial Procurement & Logistics Services',
+    name: 'Global Sourcing, Industrial Brokerage & Logistics Services',
     itemListElement: [
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Industrial Procurement & Brokerage' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Industrial Sourcing & Brokerage' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Spare Parts & Components Supply' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Raw Materials Sourcing' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'International Logistics & Consolidation' } },
@@ -38,7 +39,7 @@ const schemaOrg = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{esMeta.title}</title>
     <meta name="description" content={esMeta.description} />
-    <meta name="theme-color" content="#F6F8FB" />
+    <meta name="theme-color" content="#060D1C" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
@@ -48,7 +49,6 @@ const schemaOrg = {
     <meta property="og:locale" content="es_ES" />
     <meta property="og:locale:alternate" content="en_US" />
 
-    <!-- Preload critical above-the-fold WOFF2 fonts only -->
     <link
       rel="preload"
       href="/fonts/space-grotesk-latin-700-normal.woff2"
@@ -67,10 +67,22 @@ const schemaOrg = {
     <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
   </head>
   <body>
-    <a href="#hero-heading" class="skip-link visually-hidden" data-i18n="nav.skipLink">
+    <a href="#main-focus" class="skip-link visually-hidden" data-i18n="nav.skipLink">
       {dictionary.es.nav.skipLink}
     </a>
     <div id="scroll-progress" class="vn-scroll-progress" aria-hidden="true"></div>
+    <div id="custom-cursor" class="vn-cursor" aria-hidden="true"></div>
+
+    <!-- Choreographed Intro Curtain (Logo + Progress Bar -> Slides Up) -->
+    <div id="intro-curtain" class="vn-intro-curtain" aria-hidden="true">
+      <div class="vn-intro-curtain__inner">
+        <div class="vn-intro-curtain__logo">
+          <BrandLogo variant="curtain" decorative={true} />
+        </div>
+        <div class="vn-intro-curtain__line"></div>
+      </div>
+    </div>
+
     <slot />
   </body>
 </html>

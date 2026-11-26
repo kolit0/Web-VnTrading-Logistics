@@ -1,14 +1,16 @@
 ---
+import EyebrowTag from '../ui/EyebrowTag.astro';
 import ActionButton from '../ui/ActionButton.astro';
 import { dictionary } from '../../i18n/dictionary';
 
 const r = dictionary.es.rfq;
 ---
 
-<section id="emergencias-rfq" class="vn-section vn-section--surface vn-section--deferred" aria-labelledby="rfq-heading">
+<section id="emergencias-rfq" class="vn-section vn-section--elevated vn-section--deferred">
   <div class="vn-container">
     <div class="vn-rfq-grid">
       <div class="vn-rfq-info">
+        <EyebrowTag code={r.eyebrow} i18nKey="rfq.eyebrow" />
         <h2 id="rfq-heading" class="vn-h2" data-i18n="rfq.title">{r.title}</h2>
         <p class="vn-lead" data-i18n="rfq.desc">{r.desc}</p>
 
@@ -32,7 +34,7 @@ const r = dictionary.es.rfq;
         id="rfq-form"
         class="vn-rfq-form"
         method="POST"
-        action="#emergencias-rfq"
+        action="./api/rfq.php"
         aria-labelledby="rfq-form-heading"
         novalidate
       >
@@ -41,7 +43,6 @@ const r = dictionary.es.rfq;
           <p class="vn-hint" data-i18n="rfq.requiredNote">{r.requiredNote}</p>
         </div>
 
-        <!-- Honeypot field hidden from keyboard and assistive tech -->
         <div class="visually-hidden" aria-hidden="true">
           <label for="rfq-website">Website</label>
           <input id="rfq-website" type="text" name="company_website" tabindex="-1" autocomplete="off" />
@@ -84,12 +85,13 @@ const r = dictionary.es.rfq;
               autocomplete="name"
               enterkeyhint="next"
               aria-invalid="false"
-              aria-describedby="rfq-name-hint rfq-name-error"
+              aria-describedby="rfq-name-hint"
+              data-error="rfq-name-error"
               placeholder={r.namePlaceholder}
               data-i18n-placeholder="rfq.namePlaceholder"
               class="vn-control"
             />
-            <span id="rfq-name-error" class="vn-field-error" role="alert"></span>
+            <span id="rfq-name-error" class="vn-field-error"></span>
           </div>
 
           <div class="vn-field">
@@ -108,12 +110,13 @@ const r = dictionary.es.rfq;
               spellcheck="false"
               enterkeyhint="next"
               aria-invalid="false"
-              aria-describedby="rfq-email-hint rfq-email-error"
+              aria-describedby="rfq-email-hint"
+              data-error="rfq-email-error"
               placeholder={r.emailPlaceholder}
               data-i18n-placeholder="rfq.emailPlaceholder"
               class="vn-control"
             />
-            <span id="rfq-email-error" class="vn-field-error" role="alert"></span>
+            <span id="rfq-email-error" class="vn-field-error"></span>
           </div>
         </div>
 
@@ -131,12 +134,13 @@ const r = dictionary.es.rfq;
             autocomplete="organization"
             enterkeyhint="next"
             aria-invalid="false"
-            aria-describedby="rfq-company-hint rfq-company-error"
+            aria-describedby="rfq-company-hint"
+            data-error="rfq-company-error"
             placeholder={r.companyPlaceholder}
             data-i18n-placeholder="rfq.companyPlaceholder"
             class="vn-control"
           />
-          <span id="rfq-company-error" class="vn-field-error" role="alert"></span>
+          <span id="rfq-company-error" class="vn-field-error"></span>
         </div>
 
         <div class="vn-field">
@@ -154,12 +158,13 @@ const r = dictionary.es.rfq;
             spellcheck="false"
             enterkeyhint="send"
             aria-invalid="false"
-            aria-describedby="rfq-specs-hint rfq-specs-error"
+            aria-describedby="rfq-specs-hint"
+            data-error="rfq-specs-error"
             placeholder={r.specsPlaceholder}
             data-i18n-placeholder="rfq.specsPlaceholder"
             class="vn-control"
           ></textarea>
-          <span id="rfq-specs-error" class="vn-field-error" role="alert"></span>
+          <span id="rfq-specs-error" class="vn-field-error"></span>
         </div>
 
         <div id="rfq-feedback" class="vn-feedback" role="status" aria-live="polite" hidden></div>
@@ -168,7 +173,7 @@ const r = dictionary.es.rfq;
           <ActionButton
             id="rfq-submit"
             type="submit"
-            variant="emergency-emerald"
+            variant="emerald"
             label={r.submit}
             i18nKey="rfq.submit"
           />

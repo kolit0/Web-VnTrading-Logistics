@@ -2,10 +2,13 @@
 interface Props {
   href?: string;
   type?: 'button' | 'submit';
-  variant?: 'primary-cobalt' | 'secondary-outline' | 'emergency-emerald' | 'dark-white';
+  variant?: 'primary-cobalt' | 'secondary-outline' | 'emerald' | 'header-adaptive';
   label: string;
   i18nKey?: string;
+  ariaLabel?: string;
+  ariaI18nKey?: string;
   id?: string;
+  magnetic?: boolean;
   class?: string;
 }
 
@@ -15,14 +18,24 @@ const {
   variant = 'primary-cobalt',
   label,
   i18nKey,
+  ariaLabel,
+  ariaI18nKey,
   id,
+  magnetic = true,
   class: className = '',
 } = Astro.props;
 ---
 
 {
   href ? (
-    <a href={href} id={id} class={`vn-btn vn-btn--${variant} ${className}`}>
+    <a
+      href={href}
+      id={id}
+      aria-label={ariaLabel}
+      data-i18n-aria={ariaI18nKey}
+      class={`vn-btn vn-btn--${variant} ${className}`}
+      data-magnetic={magnetic ? '' : undefined}
+    >
       <span data-i18n={i18nKey}>{label}</span>
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path
@@ -35,7 +48,14 @@ const {
       </svg>
     </a>
   ) : (
-    <button type={type} id={id} class={`vn-btn vn-btn--${variant} ${className}`}>
+    <button
+      type={type}
+      id={id}
+      aria-label={ariaLabel}
+      data-i18n-aria={ariaI18nKey}
+      class={`vn-btn vn-btn--${variant} ${className}`}
+      data-magnetic={magnetic ? '' : undefined}
+    >
       <span data-i18n={i18nKey}>{label}</span>
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path

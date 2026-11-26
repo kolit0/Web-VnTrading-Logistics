@@ -1,21 +1,104 @@
 ---
-import { Image } from 'astro:assets';
-import vnLogoImg from '../assets/brand/vn-logo.png';
-
 interface Props {
-  variant?: 'original-badge' | 'light-header' | 'dark-footer';
+  variant?: 'header' | 'original-badge' | 'curtain';
+  decorative?: boolean;
   class?: string;
 }
 
-const { class: className = '' } = Astro.props;
+const { variant = 'header', decorative = false, class: className = '' } = Astro.props;
+const a11yProps = decorative
+  ? { 'aria-hidden': 'true' as const }
+  : { role: 'img' as const, 'aria-label': 'VN Trading and Logistics, LLC' };
+
+const clipId = `vn-badge-clip-${variant}`;
+const gradId = `vn-blue-grad-${variant}`;
+const sizeMap = {
+  header: { width: 200, height: 40, cls: 'vn-brand-svg--header' },
+  curtain: { width: 280, height: 56, cls: 'vn-brand-svg--curtain' },
+  'original-badge': { width: 340, height: 68, cls: 'vn-brand-svg--badge' },
+} as const;
+const dims = sizeMap[variant];
 ---
 
-<Image
-  src={vnLogoImg}
-  alt="VN Trading and Logistics, LLC"
-  width={220}
-  height={44}
-  loading="eager"
-  decoding="sync"
-  class={`vn-brand-logo-img ${className}`}
-/>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 460 92"
+  width={dims.width}
+  height={dims.height}
+  fill="none"
+  class={`vn-brand-svg ${dims.cls} ${className}`}
+  {...a11yProps}
+>
+  {!decorative && <title>VN Trading and Logistics, LLC</title>}
+  <defs>
+    <clipPath id={clipId}>
+      <rect x="2" y="4" width="456" height="84" rx="14" />
+    </clipPath>
+    <linearGradient id={gradId} x1="0" y1="0" x2="460" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#174E9E" />
+      <stop offset="55%" stop-color="#14448C" />
+      <stop offset="100%" stop-color="#113B7B" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path={`url(#${clipId})`}>
+    <rect x="2" y="4" width="456" height="84" rx="14" fill={`url(#${gradId})`} />
+
+    {/* Concentric orbital vortex arcs faithful to the original client logo */}
+    <g class="vn-brand-orbit">
+      <path
+        d="M52 -8 C98 -8 134 18 134 50 C134 78 112 99 78 104 C104 94 120 74 120 49 C120 22 93 1 56 1 C24 1 2 24 2 52 C2 73 14 91 34 100 C9 92 -4 72 -4 48 C-4 17 20 -8 52 -8 Z"
+        fill="#FFFFFF"
+      />
+      <path
+        d="M55 7 C84 7 107 26 107 50 C107 72 90 89 67 93 C84 85 95 69 95 50 C95 30 78 14 55 14 C35 14 19 29 19 49 C19 66 30 80 46 86 C25 81 11 66 11 47 C11 25 31 7 55 7 Z"
+        fill="#FFFFFF"
+      />
+      <path
+        d="M54 22 C70 22 83 34 83 49 C83 64 71 76 56 77 C68 72 76 62 76 49 C76 36 66 27 53 27 C41 27 32 36 32 48 C32 58 39 67 49 70 C36 68 26 58 26 46 C26 32 38 22 54 22 Z"
+        fill="#FFFFFF"
+      />
+    </g>
+  </g>
+
+  <rect x="2.5" y="4.5" width="455" height="83" rx="13.5" stroke="#256BE0" stroke-opacity="0.35" />
+
+  <text
+    x="150"
+    y="31"
+    textLength="284"
+    lengthAdjust="spacingAndGlyphs"
+    fill="#38C95E"
+    font-family="'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif"
+    font-size="22"
+    font-weight="700"
+    letter-spacing="2"
+  >
+    VN  TRADING
+  </text>
+  <text
+    x="292"
+    y="49"
+    fill="#FFFFFF"
+    font-family="'Plus Jakarta Sans', system-ui, sans-serif"
+    font-size="14"
+    font-style="italic"
+    font-weight="600"
+    text-anchor="middle"
+  >
+    &amp;
+  </text>
+  <text
+    x="150"
+    y="80"
+    textLength="284"
+    lengthAdjust="spacingAndGlyphs"
+    fill="#FFFFFF"
+    font-family="'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif"
+    font-size="25"
+    font-weight="700"
+    letter-spacing="2"
+  >
+    Logistics
+  </text>
+</svg>

@@ -1,56 +1,36 @@
 ---
+import EyebrowTag from '../ui/EyebrowTag.astro';
+import BrandLogo from '../BrandLogo.astro';
+import SupplyCorridorInteractive from '../motion/SupplyCorridorInteractive';
 import { dictionary } from '../../i18n/dictionary';
 
 const a = dictionary.es.about;
 ---
 
-<section id="quienes-somos" class="vn-section vn-section--surface" aria-labelledby="about-heading">
+<section id="quienes-somos" class="vn-section vn-section--void">
   <div class="vn-container">
-    <div class="vn-about__intro">
-      <div>
+    <div class="vn-about__top">
+      <div class="vn-about__left">
+        <EyebrowTag code={a.eyebrow} i18nKey="about.eyebrow" />
         <h2 id="about-heading" class="vn-h2" data-i18n="about.title">
           {a.title}
         </h2>
+
+        <div class="vn-about__badge">
+          <BrandLogo variant="original-badge" decorative={true} />
+        </div>
       </div>
 
       <div class="vn-about__copy">
-        <p data-i18n="about.p1">{a.p1}</p>
-        <p data-i18n="about.p2">{a.p2}</p>
+        <p id="about-manifesto" class="vn-about__manifesto" data-i18n="about.p1">
+          {a.p1}
+        </p>
+        <p class="vn-about__subcopy" data-i18n="about.p2">
+          {a.p2}
+        </p>
       </div>
     </div>
 
-    <div id="cadena-suministro" class="vn-corridor-wrapper">
-      <div class="vn-corridor">
-        <article class="vn-corridor-stage" data-corridor-stage="1">
-          <span class="vn-corridor-stage__idx" data-i18n="about.stage1.index">{a.stage1.index}</span>
-          <h3 class="vn-corridor-stage__title" data-i18n="about.stage1.title">{a.stage1.title}</h3>
-          <p class="vn-corridor-stage__desc" data-i18n="about.stage1.desc">{a.stage1.desc}</p>
-        </article>
-
-        <div class="vn-corridor__connector" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 14H23M23 14L17 8M23 14L17 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </div>
-
-        <article class="vn-corridor-stage" data-corridor-stage="2">
-          <span class="vn-corridor-stage__idx" data-i18n="about.stage2.index">{a.stage2.index}</span>
-          <h3 class="vn-corridor-stage__title" data-i18n="about.stage2.title">{a.stage2.title}</h3>
-          <p class="vn-corridor-stage__desc" data-i18n="about.stage2.desc">{a.stage2.desc}</p>
-        </article>
-
-        <div class="vn-corridor__connector" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 14H23M23 14L17 8M23 14L17 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </div>
-
-        <article class="vn-corridor-stage" data-corridor-stage="3">
-          <span class="vn-corridor-stage__idx" data-i18n="about.stage3.index">{a.stage3.index}</span>
-          <h3 class="vn-corridor-stage__title" data-i18n="about.stage3.title">{a.stage3.title}</h3>
-          <p class="vn-corridor-stage__desc" data-i18n="about.stage3.desc">{a.stage3.desc}</p>
-        </article>
-      </div>
-    </div>
+    <SupplyCorridorInteractive initialLang="es" client:visible />
   </div>
 </section>

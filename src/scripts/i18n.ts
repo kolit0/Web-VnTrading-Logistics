@@ -13,7 +13,6 @@ export function getCurrentLang(): Lang {
 }
 
 function updateDOMText(lang: Lang) {
-  // Update document title and description
   const metaDict = dictionary[lang].meta;
   document.title = metaDict.title;
   const descMeta = document.querySelector('meta[name="description"]');
@@ -21,7 +20,6 @@ function updateDOMText(lang: Lang) {
     descMeta.setAttribute('content', metaDict.description);
   }
 
-  // Update all [data-i18n] elements
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     if (key) {
@@ -29,7 +27,6 @@ function updateDOMText(lang: Lang) {
     }
   });
 
-  // Update all [data-i18n-placeholder] inputs/textareas
   document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-i18n-placeholder]').forEach((el) => {
     const key = el.getAttribute('data-i18n-placeholder');
     if (key) {
@@ -37,7 +34,6 @@ function updateDOMText(lang: Lang) {
     }
   });
 
-  // Update all [data-i18n-aria] aria-labels
   document.querySelectorAll<HTMLElement>('[data-i18n-aria]').forEach((el) => {
     const key = el.getAttribute('data-i18n-aria');
     if (key) {
@@ -45,7 +41,6 @@ function updateDOMText(lang: Lang) {
     }
   });
 
-  // Update language buttons pressed state
   document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
     const btnLang = btn.getAttribute('data-lang-btn');
     const isCurrent = btnLang === lang;
@@ -53,15 +48,26 @@ function updateDOMText(lang: Lang) {
   });
 }
 
+function broadcastLangChange(lang: Lang) {
+  document.dispatchEvent(
+    new CustomEvent('vn:langchange', {
+      detail: { lang },
+    })
+  );
+}
+
 export function initI18n() {
   const currentLang = getCurrentLang();
   document.documentElement.lang = currentLang;
   updateDOMText(currentLang);
+  broadcastLangChange(currentLang);
 
   document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const nextLang = btn.getAttribute('data-lang-btn') as Lang;
       if (!nextLang || nextLang === getCurrentLang()) return;
+
+      const activeTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : btn;
 
       localStorage.setItem('vn-lang', nextLang);
       document.documentElement.lang = nextLang;
@@ -70,7 +76,6 @@ export function initI18n() {
       const hasViewTransition = typeof document.startViewTransition === 'function' && !prefersReducedMotion;
 
       if (hasViewTransition) {
-        // Assign temporary view-transition-names cleanly to unique visible primary elements
         const heroHeading = document.getElementById('hero-heading');
         const heroLead = document.getElementById('hero-lead');
 
@@ -79,22 +84,19 @@ export function initI18n() {
 
         const transition = document.startViewTransition(() => {
           updateDOMText(nextLang);
+          broadcastLangChange(nextLang);
         });
 
+        transition.ready.catch(() => {});
         transition.finished.finally(() => {
           if (heroHeading) heroHeading.style.removeProperty('view-transition-name');
           if (heroLead) heroLead.style.removeProperty('view-transition-name');
+          activeTrigger.focus({ preventScroll: true });
         });
       } else {
         updateDOMText(nextLang);
+        broadcastLangChange(nextLang);
       }
-
-      // Dispatch custom event for RFQ form and other components
-      document.dispatchEvent(
-        new CustomEvent('vn:langchange', {
-          detail: { lang: nextLang },
-        })
-      );
     });
   });
 }

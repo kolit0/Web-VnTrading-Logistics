@@ -1,0 +1,62 @@
+---
+import { dictionary } from '../../i18n/dictionary';
+
+const r = dictionary.es.ribbon;
+const items = [
+  { key: 'ribbon.r1', label: r.r1 },
+  { key: 'ribbon.r2', label: r.r2 },
+  { key: 'ribbon.r3', label: r.r3 },
+  { key: 'ribbon.r4', label: r.r4 },
+] as const;
+---
+
+<section class="vn-ribbon-section" aria-label="Capacidades operativas">
+  <div class="vn-container">
+    <div id="capabilities-marquee" class="vn-ribbon-marquee" data-paused="false">
+      <div class="vn-ribbon-marquee__viewport">
+        <div class="vn-ribbon-marquee__track">
+          <div class="vn-ribbon-marquee__group">
+            {items.map((item) => (
+              <span class="vn-ribbon-item" data-i18n={item.key}>{item.label}</span>
+            ))}
+          </div>
+          <div class="vn-ribbon-marquee__group vn-ribbon-marquee__clone" aria-hidden="true">
+            {items.map((item) => (
+              <span class="vn-ribbon-item" data-i18n={item.key}>{item.label}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <button
+        id="ribbon-pause-btn"
+        type="button"
+        class="vn-ribbon-pause"
+        data-pause-label={r.pause}
+        data-resume-label={r.resume}
+      >
+        <span data-i18n="ribbon.pause">{r.pause}</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const marquee = document.getElementById('capabilities-marquee');
+  const pauseBtn = document.getElementById('ribbon-pause-btn');
+  if (marquee && pauseBtn) {
+    pauseBtn.addEventListener('click', () => {
+      const nextPaused = marquee.getAttribute('data-paused') !== 'true';
+      marquee.setAttribute('data-paused', String(nextPaused));
+      const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+      const labelSpan = pauseBtn.querySelector<HTMLElement>('[data-i18n]');
+      const text = nextPaused
+        ? lang === 'en' ? 'Resume' : 'Reanudar'
+        : lang === 'en' ? 'Pause' : 'Pausar';
+      if (labelSpan) {
+        labelSpan.setAttribute('data-i18n', nextPaused ? 'ribbon.resume' : 'ribbon.pause');
+        labelSpan.textContent = text;
+      }
+    });
+  }
+</script>

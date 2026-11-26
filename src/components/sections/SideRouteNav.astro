@@ -1,0 +1,49 @@
+---
+import { dictionary } from '../../i18n/dictionary';
+
+const n = dictionary.es.nav;
+
+const nodes = [
+  { href: '#main-focus', sectionId: 'hero-section', key: 'nav.home', label: n.home, idx: '01' },
+  { href: '#quienes-somos', sectionId: 'quienes-somos', key: 'nav.about', label: n.about, idx: '02' },
+  { href: '#servicios', sectionId: 'servicios', key: 'nav.services', label: n.services, idx: '03' },
+  { href: '#especialidades', sectionId: 'especialidades', key: 'nav.specialties', label: n.specialties, idx: '04' },
+  { href: '#mision-vision', sectionId: 'mision-vision', key: 'nav.mission', label: n.mission, idx: '05' },
+  { href: '#emergencias-rfq', sectionId: 'emergencias-rfq', key: 'nav.rfqShort', label: n.rfqShort, idx: '06' },
+] as const;
+---
+
+<nav
+  id="side-route-nav"
+  class="vn-side-rail"
+  aria-label={n.railAriaLabel}
+  data-i18n-aria="nav.railAriaLabel"
+>
+  <div id="side-rail-track" class="vn-side-rail__track" aria-hidden="true">
+    <div id="side-rail-fill" class="vn-side-rail__fill"></div>
+    <div id="side-rail-thumb" class="vn-side-rail__thumb"></div>
+  </div>
+
+  <ol class="vn-side-rail__list">
+    {
+      nodes.map((node, i) => (
+        <li class="vn-side-rail__item">
+          <a
+            href={node.href}
+            class={`vn-side-rail__link ${i === 0 ? 'is-active' : ''}`}
+            data-rail-target={node.sectionId}
+            data-i18n-aria={node.key}
+            aria-label={node.label}
+            aria-current={i === 0 ? 'location' : undefined}
+          >
+            <span class="vn-side-rail__tooltip">
+              <span class="vn-side-rail__idx">{node.idx}</span>
+              <span data-i18n={node.key}>{node.label}</span>
+            </span>
+            <span class="vn-side-rail__node" aria-hidden="true"></span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
