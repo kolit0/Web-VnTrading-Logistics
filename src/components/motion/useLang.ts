@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Lang } from '../../i18n/dictionary';
 
-function readInitialLang(fallback: Lang = 'es'): Lang {
+function readInitialLang(fallback: Lang = 'en'): Lang {
   if (typeof document !== 'undefined') {
     const docLang = document.documentElement.lang;
     if (docLang === 'es' || docLang === 'en') return docLang;
@@ -13,7 +13,7 @@ function readInitialLang(fallback: Lang = 'es'): Lang {
   return fallback;
 }
 
-export function useLang(initialLang: Lang = 'es'): Lang {
+export function useLang(initialLang: Lang = 'en'): Lang {
   const [lang, setLang] = useState<Lang>(initialLang);
 
   useEffect(() => {

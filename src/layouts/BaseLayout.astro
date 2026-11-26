@@ -9,13 +9,13 @@ import '../styles/motion.css';
 import BrandLogo from '../components/BrandLogo.astro';
 import { dictionary } from '../i18n/dictionary';
 
-const esMeta = dictionary.es.meta;
+const defaultMeta = dictionary.en.meta;
 
 const schemaOrg = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'VN Trading and Logistics, LLC',
-  description: esMeta.description,
+  description: defaultMeta.description,
   url: 'https://vntradinglogistics.com',
   knowsLanguage: ['es', 'en'],
   areaServed: ['Americas', 'Global'],
@@ -33,21 +33,21 @@ const schemaOrg = {
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{esMeta.title}</title>
-    <meta name="description" content={esMeta.description} />
+    <title>{defaultMeta.title}</title>
+    <meta name="description" content={defaultMeta.description} />
     <meta name="theme-color" content="#060D1C" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="VN Trading and Logistics, LLC" />
-    <meta property="og:title" content={esMeta.title} />
-    <meta property="og:description" content={esMeta.description} />
-    <meta property="og:locale" content="es_ES" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content={defaultMeta.title} />
+    <meta property="og:description" content={defaultMeta.description} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
 
     <link
       rel="preload"
@@ -68,7 +68,7 @@ const schemaOrg = {
   </head>
   <body>
     <a href="#main-focus" class="skip-link visually-hidden" data-i18n="nav.skipLink">
-      {dictionary.es.nav.skipLink}
+      {dictionary.en.nav.skipLink}
     </a>
     <div id="scroll-progress" class="vn-scroll-progress" aria-hidden="true"></div>
     <div id="custom-cursor" class="vn-cursor" aria-hidden="true"></div>

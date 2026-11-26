@@ -10,7 +10,7 @@ interface SupplyCorridorInteractiveProps {
 
 const SPRING_FLOW = { type: 'spring' as const, stiffness: 360, damping: 30 };
 
-export default function SupplyCorridorInteractive({ initialLang = 'es' }: SupplyCorridorInteractiveProps) {
+export default function SupplyCorridorInteractive({ initialLang = 'en' }: SupplyCorridorInteractiveProps) {
   const lang = useLang(initialLang);
   const a = dictionary[lang].about;
   const prefersReduced = useReducedMotion();

@@ -6,7 +6,7 @@ import ServiceCard from '../ui/ServiceCard.astro';
 import SparePartsBlueprintExplorer from '../motion/SparePartsBlueprintExplorer';
 import { dictionary } from '../../i18n/dictionary';
 
-const s = dictionary.es.services;
+const s = dictionary.en.services;
 ---
 
 <section id="servicios" class="vn-section vn-section--elevated">
@@ -105,7 +105,7 @@ const s = dictionary.es.services;
       <p class="vn-lead" data-i18n="services.parts.desc">{s.parts.desc}</p>
     </div>
 
-    <SparePartsBlueprintExplorer initialLang="es" client:visible>
+    <SparePartsBlueprintExplorer initialLang="en" client:visible>
       <Picture
         src={partsImg}
         formats={['avif', 'webp']}

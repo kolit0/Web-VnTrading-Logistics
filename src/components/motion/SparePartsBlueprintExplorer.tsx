@@ -19,7 +19,7 @@ const HOTSPOT_COORDS = [
 ] as const;
 
 export default function SparePartsBlueprintExplorer({
-  initialLang = 'es',
+  initialLang = 'en',
   children,
 }: SparePartsBlueprintExplorerProps) {
   const lang = useLang(initialLang);

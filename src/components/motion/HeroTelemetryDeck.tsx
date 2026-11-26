@@ -10,7 +10,7 @@ interface HeroTelemetryDeckProps {
 
 const SPRING_SNAPPY = { type: 'spring' as const, stiffness: 420, damping: 32, mass: 0.8 };
 
-export default function HeroTelemetryDeck({ mode, initialLang = 'es' }: HeroTelemetryDeckProps) {
+export default function HeroTelemetryDeck({ mode, initialLang = 'en' }: HeroTelemetryDeckProps) {
   const lang = useLang(initialLang);
   const h = dictionary[lang].hero;
   const prefersReduced = useReducedMotion();

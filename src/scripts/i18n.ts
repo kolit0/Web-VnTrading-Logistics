@@ -9,7 +9,7 @@ export function getCurrentLang(): Lang {
   if (docLang === 'es' || docLang === 'en') {
     return docLang;
   }
-  return 'es';
+  return 'en';
 }
 
 function updateDOMText(lang: Lang) {

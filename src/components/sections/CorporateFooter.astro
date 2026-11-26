@@ -3,9 +3,9 @@ import BrandLogo from '../BrandLogo.astro';
 import ActionButton from '../ui/ActionButton.astro';
 import { dictionary } from '../../i18n/dictionary';
 
-const f = dictionary.es.footer;
-const s = dictionary.es.services;
-const n = dictionary.es.nav;
+const f = dictionary.en.footer;
+const s = dictionary.en.services;
+const n = dictionary.en.nav;
 ---
 
 <footer id="site-footer" class="vn-footer vn-footer-deferred">
@@ -43,8 +43,8 @@ const n = dictionary.es.nav;
         <div class="vn-footer__lang-wrap">
           <span class="vn-footer__lang-label" data-i18n="footer.langLabel">{f.langLabel}</span>
           <div class="vn-lang-switch" role="group" aria-label="Idioma / Language">
-            <button type="button" class="vn-lang-btn" data-lang-btn="es" aria-pressed="true">ES</button>
-            <button type="button" class="vn-lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+            <button type="button" class="vn-lang-btn" data-lang-btn="es" aria-pressed="false">ES</button>
+            <button type="button" class="vn-lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
           </div>
         </div>
 
