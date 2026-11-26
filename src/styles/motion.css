@@ -1,0 +1,239 @@
+@layer motion {
+  /* =========================================================
+     M1 & M2: Scroll Progress Hairline & Shrinking Topbar
+     ========================================================= */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+      @keyframes vn-grow-progress {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      .vn-scroll-progress {
+        animation: vn-grow-progress auto linear both;
+        animation-timeline: scroll(block root);
+        animation-range: 0% 100%;
+      }
+
+      @keyframes vn-shrink-topbar {
+        to {
+          min-block-size: 4rem;
+        }
+      }
+
+      .vn-header__grid {
+        animation: vn-shrink-topbar auto linear both;
+        animation-timeline: scroll(block root);
+        animation-range: 0px 120px;
+      }
+
+      @keyframes vn-header-shadow {
+        to {
+          box-shadow: 0 8px 24px -8px rgb(11 31 66 / 0.12);
+        }
+      }
+
+      .vn-header {
+        animation: vn-header-shadow auto linear both;
+        animation-timeline: scroll(block root);
+        animation-range: 0px 120px;
+      }
+    }
+  }
+
+  /* =========================================================
+     M3 & M4: Hero Staggered Entrance & Aperture Reveal
+     ========================================================= */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes vn-rise-in {
+      from {
+        opacity: 0;
+        translate: 0 18px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    @keyframes vn-aperture-in {
+      from {
+        clip-path: inset(8% 0 0 0 round 10px);
+        scale: 1.03;
+      }
+      to {
+        clip-path: inset(0 0 0 0 round 10px);
+        scale: 1;
+      }
+    }
+
+    [data-hero-stagger] {
+      animation: vn-rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--stagger, 0) * 80ms);
+    }
+
+    .vn-hero__media-wrap {
+      animation: vn-aperture-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+
+  /* =========================================================
+     M5 & M6: Scroll-Driven Supply Corridor & Section Reveals
+     ========================================================= */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes vn-stage-highlight {
+        from {
+          opacity: 0.45;
+          translate: 0 18px;
+        }
+        to {
+          opacity: 1;
+          translate: 0 0;
+        }
+      }
+
+      .vn-corridor-wrapper {
+        timeline-scope: --stage-1, --stage-2, --stage-3;
+      }
+
+      [data-corridor-stage='1'] {
+        view-timeline: --stage-1 block;
+        animation: vn-stage-highlight auto linear both;
+        animation-timeline: --stage-1;
+        animation-range: entry 0% entry 85%;
+      }
+
+      [data-corridor-stage='2'] {
+        view-timeline: --stage-2 block;
+        animation: vn-stage-highlight auto linear both;
+        animation-timeline: --stage-2;
+        animation-range: entry 0% entry 85%;
+      }
+
+      [data-corridor-stage='3'] {
+        view-timeline: --stage-3 block;
+        animation: vn-stage-highlight auto linear both;
+        animation-timeline: --stage-3;
+        animation-range: entry 0% entry 85%;
+      }
+
+      @keyframes vn-section-reveal {
+        from {
+          opacity: 0.2;
+          translate: 0 20px;
+        }
+        to {
+          opacity: 1;
+          translate: 0 0;
+        }
+      }
+
+      [data-reveal] {
+        animation: vn-section-reveal auto linear backwards;
+        animation-timeline: view(block);
+        animation-range: entry 0% entry 65%;
+      }
+    }
+  }
+
+  /* IntersectionObserver fallback classes (only applied via JS when view-timeline unsupported) */
+  .scroll-fallback [data-reveal],
+  .scroll-fallback [data-corridor-stage] {
+    opacity: 0;
+    translate: 0 18px;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .scroll-fallback [data-reveal].is-visible,
+  .scroll-fallback [data-corridor-stage].is-visible {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-fallback [data-reveal],
+    .scroll-fallback [data-corridor-stage] {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  /* =========================================================
+     M7: Top-Layer Mobile <dialog> (@starting-style + allow-discrete + overlay)
+     ========================================================= */
+  .vn-drawer {
+    opacity: 0;
+    transition-property: opacity, translate, display, overlay;
+    transition-duration: 0.28s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .vn-drawer {
+      translate: 100% 0;
+    }
+  }
+
+  .vn-drawer[open]:where(:not([data-closing])) {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 0 0;
+
+      @starting-style {
+        translate: 100% 0;
+      }
+    }
+  }
+
+  .vn-drawer::backdrop {
+    background-color: rgb(11 31 66 / 0);
+    transition-property: background-color, display, overlay;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .vn-drawer[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgb(11 31 66 / 0.45);
+
+    @starting-style {
+      background-color: rgb(11 31 66 / 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vn-drawer,
+    .vn-drawer::backdrop {
+      transition-duration: 0.1s;
+    }
+  }
+
+  /* =========================================================
+     M8: View Transitions for Instant ES <-> EN Switch
+     ========================================================= */
+  ::view-transition-old(hero-heading),
+  ::view-transition-new(hero-heading),
+  ::view-transition-old(hero-lead),
+  ::view-transition-new(hero-lead) {
+    height: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+}

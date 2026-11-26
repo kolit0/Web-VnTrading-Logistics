@@ -1,0 +1,25 @@
+---
+interface Props {
+  sla: string;
+  title: string;
+  description: string;
+  keys: {
+    sla: string;
+    title: string;
+    description: string;
+  };
+}
+
+const { sla, title, description, keys } = Astro.props;
+---
+
+<article class="vn-value-cell" data-reveal>
+  <div class="vn-value-cell__top">
+    <span class="vn-value-cell__sla" data-i18n={keys.sla}>{sla}</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M8 2V14M2 8H14" stroke="#154B9C" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+  </div>
+  <h3 class="vn-value-cell__title" data-i18n={keys.title}>{title}</h3>
+  <p class="vn-value-cell__desc" data-i18n={keys.description}>{description}</p>
+</article>

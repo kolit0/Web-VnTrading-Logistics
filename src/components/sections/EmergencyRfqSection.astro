@@ -1,0 +1,179 @@
+---
+import ActionButton from '../ui/ActionButton.astro';
+import { dictionary } from '../../i18n/dictionary';
+
+const r = dictionary.es.rfq;
+---
+
+<section id="emergencias-rfq" class="vn-section vn-section--surface vn-section--deferred" aria-labelledby="rfq-heading">
+  <div class="vn-container">
+    <div class="vn-rfq-grid">
+      <div class="vn-rfq-info">
+        <h2 id="rfq-heading" class="vn-h2" data-i18n="rfq.title">{r.title}</h2>
+        <p class="vn-lead" data-i18n="rfq.desc">{r.desc}</p>
+
+        <dl class="vn-rfq-channels">
+          <div class="vn-rfq-channel">
+            <dt class="vn-rfq-channel__label" data-i18n="rfq.ch1Label">{r.ch1Label}</dt>
+            <dd class="vn-rfq-channel__val" data-i18n="rfq.ch1Val">{r.ch1Val}</dd>
+          </div>
+          <div class="vn-rfq-channel">
+            <dt class="vn-rfq-channel__label" data-i18n="rfq.ch2Label">{r.ch2Label}</dt>
+            <dd class="vn-rfq-channel__val" data-i18n="rfq.ch2Val">{r.ch2Val}</dd>
+          </div>
+          <div class="vn-rfq-channel">
+            <dt class="vn-rfq-channel__label" data-i18n="rfq.ch3Label">{r.ch3Label}</dt>
+            <dd class="vn-rfq-channel__val" data-i18n="rfq.ch3Val">{r.ch3Val}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <form
+        id="rfq-form"
+        class="vn-rfq-form"
+        method="POST"
+        action="#emergencias-rfq"
+        aria-labelledby="rfq-form-heading"
+        novalidate
+      >
+        <div class="vn-rfq-form__head">
+          <h3 id="rfq-form-heading" class="vn-service-card__title" data-i18n="rfq.formTitle">{r.formTitle}</h3>
+          <p class="vn-hint" data-i18n="rfq.requiredNote">{r.requiredNote}</p>
+        </div>
+
+        <!-- Honeypot field hidden from keyboard and assistive tech -->
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="rfq-website">Website</label>
+          <input id="rfq-website" type="text" name="company_website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <fieldset class="vn-rfq-fieldset">
+          <legend class="vn-rfq-legend" data-i18n="rfq.priorityLegend">{r.priorityLegend}</legend>
+          <div class="vn-choice-grid">
+            <label class="vn-choice-card">
+              <input type="radio" name="priorityType" value="downtime" checked />
+              <span data-i18n="rfq.p1">{r.p1}</span>
+            </label>
+            <label class="vn-choice-card">
+              <input type="radio" name="priorityType" value="spares" />
+              <span data-i18n="rfq.p2">{r.p2}</span>
+            </label>
+            <label class="vn-choice-card">
+              <input type="radio" name="priorityType" value="raw" />
+              <span data-i18n="rfq.p3">{r.p3}</span>
+            </label>
+            <label class="vn-choice-card">
+              <input type="radio" name="priorityType" value="logistics" />
+              <span data-i18n="rfq.p4">{r.p4}</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="vn-form-row">
+          <div class="vn-field">
+            <label for="rfq-name" class="vn-label">
+              <span data-i18n="rfq.nameLabel">{r.nameLabel}</span>
+            </label>
+            <span id="rfq-name-hint" class="vn-hint" data-i18n="rfq.nameHint">{r.nameHint}</span>
+            <input
+              id="rfq-name"
+              name="fullName"
+              type="text"
+              required
+              minlength="2"
+              autocomplete="name"
+              enterkeyhint="next"
+              aria-invalid="false"
+              aria-describedby="rfq-name-hint rfq-name-error"
+              placeholder={r.namePlaceholder}
+              data-i18n-placeholder="rfq.namePlaceholder"
+              class="vn-control"
+            />
+            <span id="rfq-name-error" class="vn-field-error" role="alert"></span>
+          </div>
+
+          <div class="vn-field">
+            <label for="rfq-email" class="vn-label">
+              <span data-i18n="rfq.emailLabel">{r.emailLabel}</span>
+            </label>
+            <span id="rfq-email-hint" class="vn-hint" data-i18n="rfq.emailHint">{r.emailHint}</span>
+            <input
+              id="rfq-email"
+              name="corporateEmail"
+              type="email"
+              required
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              aria-invalid="false"
+              aria-describedby="rfq-email-hint rfq-email-error"
+              placeholder={r.emailPlaceholder}
+              data-i18n-placeholder="rfq.emailPlaceholder"
+              class="vn-control"
+            />
+            <span id="rfq-email-error" class="vn-field-error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="vn-field">
+          <label for="rfq-company" class="vn-label">
+            <span data-i18n="rfq.companyLabel">{r.companyLabel}</span>
+          </label>
+          <span id="rfq-company-hint" class="vn-hint" data-i18n="rfq.companyHint">{r.companyHint}</span>
+          <input
+            id="rfq-company"
+            name="companyName"
+            type="text"
+            required
+            minlength="2"
+            autocomplete="organization"
+            enterkeyhint="next"
+            aria-invalid="false"
+            aria-describedby="rfq-company-hint rfq-company-error"
+            placeholder={r.companyPlaceholder}
+            data-i18n-placeholder="rfq.companyPlaceholder"
+            class="vn-control"
+          />
+          <span id="rfq-company-error" class="vn-field-error" role="alert"></span>
+        </div>
+
+        <div class="vn-field">
+          <label for="rfq-specs" class="vn-label">
+            <span data-i18n="rfq.specsLabel">{r.specsLabel}</span>
+          </label>
+          <span id="rfq-specs-hint" class="vn-hint" data-i18n="rfq.specsHint">{r.specsHint}</span>
+          <textarea
+            id="rfq-specs"
+            name="technicalSpecs"
+            rows="4"
+            required
+            minlength="10"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="send"
+            aria-invalid="false"
+            aria-describedby="rfq-specs-hint rfq-specs-error"
+            placeholder={r.specsPlaceholder}
+            data-i18n-placeholder="rfq.specsPlaceholder"
+            class="vn-control"
+          ></textarea>
+          <span id="rfq-specs-error" class="vn-field-error" role="alert"></span>
+        </div>
+
+        <div id="rfq-feedback" class="vn-feedback" role="status" aria-live="polite" hidden></div>
+
+        <div>
+          <ActionButton
+            id="rfq-submit"
+            type="submit"
+            variant="emergency-emerald"
+            label={r.submit}
+            i18nKey="rfq.submit"
+          />
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

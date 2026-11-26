@@ -1,0 +1,94 @@
+---
+interface Props {
+  index: string;
+  category: string;
+  title: string;
+  description: string;
+  tags: [string, string, string];
+  actionLabel: string;
+  actionHref?: string;
+  keys: {
+    index: string;
+    category: string;
+    title: string;
+    description: string;
+    t1: string;
+    t2: string;
+    t3: string;
+    action: string;
+  };
+  icon: 'brokerage' | 'parts' | 'raw' | 'logistics';
+}
+
+const {
+  category,
+  title,
+  description,
+  tags,
+  actionLabel,
+  actionHref = '#emergencias-rfq',
+  keys,
+  icon,
+} = Astro.props;
+---
+
+<article class="vn-service-card" data-reveal>
+  <header class="vn-service-card__top">
+    <div class="vn-service-card__icon" aria-hidden="true">
+      {icon === 'brokerage' && (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#154B9C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 17L12 22L22 17" stroke="#154B9C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 12L12 17L22 12" stroke="#1B7A34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      )}
+      {icon === 'parts' && (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="3" stroke="#1B7A34" stroke-width="2" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+            stroke="#154B9C"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      )}
+      {icon === 'raw' && (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="#154B9C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96" stroke="#1B7A34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="12" y1="22.08" x2="12" y2="12" stroke="#154B9C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      )}
+      {icon === 'logistics' && (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 16V6a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v10" stroke="#154B9C" stroke-width="2" stroke-linecap="round" />
+          <path d="M16 9h3.2a1 1 0 0 1 .8.4l2 2.6v4a1 1 0 0 1-1 1h-1" stroke="#1B7A34" stroke-width="2" stroke-linecap="round" />
+          <circle cx="7" cy="18" r="2" stroke="#154B9C" stroke-width="2" />
+          <circle cx="17" cy="18" r="2" stroke="#154B9C" stroke-width="2" />
+          <path d="M9 18h6" stroke="#154B9C" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      )}
+    </div>
+    <span class="vn-service-card__cat" data-i18n={keys.category}>{category}</span>
+  </header>
+
+  <h3 class="vn-service-card__title" data-i18n={keys.title}>{title}</h3>
+
+  <div class="vn-service-card__content">
+    <p data-i18n={keys.description}>{description}</p>
+    <ul class="vn-service-card__tags">
+      <li class="vn-spec-pill" data-i18n={keys.t1}>{tags[0]}</li>
+      <li class="vn-spec-pill" data-i18n={keys.t2}>{tags[1]}</li>
+      <li class="vn-spec-pill" data-i18n={keys.t3}>{tags[2]}</li>
+    </ul>
+  </div>
+
+  <footer class="vn-service-card__footer">
+    <a href={actionHref} class="vn-service-card__link card-link">
+      <span data-i18n={keys.action}>{actionLabel}</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </footer>
+</article>

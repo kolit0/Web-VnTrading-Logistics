@@ -1,0 +1,45 @@
+---
+import { dictionary } from '../../i18n/dictionary';
+
+const mv = dictionary.es.missionVision;
+---
+
+<section id="mision-vision" class="vn-section vn-section--surface vn-section--deferred" aria-labelledby="mission-heading">
+  <div class="vn-container">
+    <div class="vn-charter-grid">
+      <article class="vn-charter-plate vn-charter-plate--mission" data-reveal>
+        <div>
+          <h2 id="mission-heading" class="vn-charter-plate__title" data-i18n="missionVision.mission.title">
+            {mv.mission.title}
+          </h2>
+          <p class="vn-charter-plate__body" style="margin-block-start: var(--space-base);" data-i18n="missionVision.mission.body">
+            {mv.mission.body}
+          </p>
+        </div>
+
+        <ul class="vn-charter-plate__tags">
+          <li class="vn-charter-tag" data-i18n="missionVision.mission.t1">{mv.mission.t1}</li>
+          <li class="vn-charter-tag" data-i18n="missionVision.mission.t2">{mv.mission.t2}</li>
+          <li class="vn-charter-tag" data-i18n="missionVision.mission.t3">{mv.mission.t3}</li>
+        </ul>
+      </article>
+
+      <article class="vn-charter-plate vn-charter-plate--vision" data-reveal>
+        <div>
+          <h2 class="vn-charter-plate__title" data-i18n="missionVision.vision.title">
+            {mv.vision.title}
+          </h2>
+          <p class="vn-charter-plate__body" style="margin-block-start: var(--space-base);" data-i18n="missionVision.vision.body">
+            {mv.vision.body}
+          </p>
+        </div>
+
+        <ul class="vn-charter-plate__tags">
+          <li class="vn-charter-tag" data-i18n="missionVision.vision.t1">{mv.vision.t1}</li>
+          <li class="vn-charter-tag" data-i18n="missionVision.vision.t2">{mv.vision.t2}</li>
+          <li class="vn-charter-tag" data-i18n="missionVision.vision.t3">{mv.vision.t3}</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

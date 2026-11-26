@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Topbar from '../components/sections/Topbar.astro';
+import MobileDrawer from '../components/sections/MobileDrawer.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import SupplyCorridorSection from '../components/sections/SupplyCorridorSection.astro';
+import ServicesBentoSection from '../components/sections/ServicesBentoSection.astro';
+import MissionVisionSection from '../components/sections/MissionVisionSection.astro';
+import ValuesMatrixSection from '../components/sections/ValuesMatrixSection.astro';
+import EmergencyRfqSection from '../components/sections/EmergencyRfqSection.astro';
+import CorporateFooter from '../components/sections/CorporateFooter.astro';
+---
+
+<BaseLayout>
+  <Topbar />
+  <MobileDrawer />
+
+  <main id="main-content">
+    <HeroSection />
+    <SupplyCorridorSection />
+    <ServicesBentoSection />
+    <MissionVisionSection />
+    <ValuesMatrixSection />
+    <EmergencyRfqSection />
+  </main>
+
+  <CorporateFooter />
+
+  <script>
+    import { initI18n } from '../scripts/i18n';
+    import { initDrawer } from '../scripts/drawer';
+    import { initScrollFallbacks } from '../scripts/scroll-fallbacks';
+    import { initRfqForm } from '../scripts/rfq-form';
+
+    initI18n();
+    initDrawer();
+    initScrollFallbacks();
+    initRfqForm();
+  </script>
+</BaseLayout>

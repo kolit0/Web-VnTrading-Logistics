@@ -1,0 +1,69 @@
+---
+import BrandLogo from '../BrandLogo.astro';
+import ActionButton from '../ui/ActionButton.astro';
+import { dictionary } from '../../i18n/dictionary';
+
+const f = dictionary.es.footer;
+const s = dictionary.es.services;
+const n = dictionary.es.nav;
+---
+
+<footer id="site-footer" class="vn-footer vn-footer-deferred">
+  <div class="vn-container">
+    <div class="vn-footer__grid">
+      <div class="vn-footer__brand-col">
+        <BrandLogo variant="dark-footer" />
+        <p class="vn-footer__tagline" data-i18n="footer.tagline">{f.tagline}</p>
+      </div>
+
+      <div>
+        <h2 class="vn-footer__heading" data-i18n="footer.servicesHeading">{f.servicesHeading}</h2>
+        <ul class="vn-footer__list">
+          <li><a href="#servicios" class="vn-footer__link" data-i18n="services.c1.title">{s.c1.title}</a></li>
+          <li><a href="#servicios" class="vn-footer__link" data-i18n="services.c2.title">{s.c2.title}</a></li>
+          <li><a href="#servicios" class="vn-footer__link" data-i18n="services.c3.title">{s.c3.title}</a></li>
+          <li><a href="#servicios" class="vn-footer__link" data-i18n="services.c4.title">{s.c4.title}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="vn-footer__heading" data-i18n="footer.companyHeading">{f.companyHeading}</h2>
+        <ul class="vn-footer__list">
+          <li><a href="#quienes-somos" class="vn-footer__link" data-i18n="nav.about">{n.about}</a></li>
+          <li><a href="#cadena-suministro" class="vn-footer__link" data-i18n="nav.chain">{n.chain}</a></li>
+          <li><a href="#mision-vision" class="vn-footer__link" data-i18n="nav.mission">{n.mission}</a></li>
+          <li><a href="#valores" class="vn-footer__link" data-i18n="nav.values">{n.values}</a></li>
+        </ul>
+      </div>
+
+      <div class="vn-footer__desk-col">
+        <h2 class="vn-footer__heading" data-i18n="footer.deskHeading">{f.deskHeading}</h2>
+        <p style="font-size: var(--text-sm); color: var(--color-text-on-dark-muted);" data-i18n="footer.coverage">
+          {f.coverage}
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+          <span style="font-size: 0.75rem; color: var(--color-text-on-dark-muted);" data-i18n="footer.langLabel">
+            {f.langLabel}
+          </span>
+          <div class="vn-lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" class="vn-lang-btn" data-lang-btn="es" aria-pressed="true">ES</button>
+            <button type="button" class="vn-lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+
+        <ActionButton
+          href="#emergencias-rfq"
+          variant="dark-white"
+          label={f.rfqCta}
+          i18nKey="footer.rfqCta"
+        />
+      </div>
+    </div>
+
+    <div class="vn-footer__bottom">
+      <p data-i18n="footer.copyright">{f.copyright}</p>
+      <a href="#hero-heading" class="vn-footer__link">↑ Top</a>
+    </div>
+  </div>
+</footer>

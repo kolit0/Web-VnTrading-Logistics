@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import vnLogoImg from '../assets/brand/vn-logo.png';
+
+interface Props {
+  variant?: 'original-badge' | 'light-header' | 'dark-footer';
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<Image
+  src={vnLogoImg}
+  alt="VN Trading and Logistics, LLC"
+  width={220}
+  height={44}
+  loading="eager"
+  decoding="sync"
+  class={`vn-brand-logo-img ${className}`}
+/>

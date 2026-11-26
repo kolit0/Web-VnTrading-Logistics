@@ -1,0 +1,105 @@
+---
+import { Picture } from 'astro:assets';
+import heroLogisticsImg from '../../assets/images/hero-logistics-hub.png';
+import ActionButton from '../ui/ActionButton.astro';
+import KpiCell from '../ui/KpiCell.astro';
+import { dictionary } from '../../i18n/dictionary';
+
+const h = dictionary.es.hero;
+---
+
+<section class="vn-hero" aria-labelledby="hero-heading">
+  <div class="vn-container">
+    <div class="vn-hero__grid">
+      <div class="vn-hero__left">
+        <h1 id="hero-heading" tabindex="-1" class="vn-hero__title" data-hero-stagger style="--stagger: 0;" data-i18n="hero.title">
+          {h.title}
+        </h1>
+
+        <p id="hero-lead" class="vn-hero__lead" data-hero-stagger style="--stagger: 1;" data-i18n="hero.lead">
+          {h.lead}
+        </p>
+
+        <div class="vn-hero__actions" data-hero-stagger style="--stagger: 2;">
+          <ActionButton
+            href="#emergencias-rfq"
+            variant="primary-cobalt"
+            label={h.ctaPrimary}
+            i18nKey="hero.ctaPrimary"
+          />
+          <ActionButton
+            href="#servicios"
+            variant="secondary-outline"
+            label={h.ctaSecondary}
+            i18nKey="hero.ctaSecondary"
+          />
+        </div>
+
+        <div class="vn-kpi-strip" data-hero-stagger style="--stagger: 3;">
+          <KpiCell
+            metric={h.kpi1.metric}
+            label={h.kpi1.label}
+            detail={h.kpi1.detail}
+            metricKey="hero.kpi1.metric"
+            labelKey="hero.kpi1.label"
+            detailKey="hero.kpi1.detail"
+          />
+          <KpiCell
+            metric={h.kpi2.metric}
+            label={h.kpi2.label}
+            detail={h.kpi2.detail}
+            metricKey="hero.kpi2.metric"
+            labelKey="hero.kpi2.label"
+            detailKey="hero.kpi2.detail"
+          />
+          <KpiCell
+            metric={h.kpi3.metric}
+            label={h.kpi3.label}
+            detail={h.kpi3.detail}
+            metricKey="hero.kpi3.metric"
+            labelKey="hero.kpi3.label"
+            detailKey="hero.kpi3.detail"
+          />
+        </div>
+      </div>
+
+      <div class="vn-hero__right">
+        <div class="vn-hero__viewport">
+          <div class="vn-hero__media-wrap">
+            <Picture
+              src={heroLogisticsImg}
+              formats={['avif', 'webp']}
+              widths={[480, 768, 1024, 1280]}
+              sizes="(max-width: 1023px) 100vw, 44vw"
+              width={1280}
+              height={1024}
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
+              alt={h.imageAlt}
+              class="vn-hero__img"
+            />
+          </div>
+        </div>
+
+        <aside class="vn-dossier" aria-label={h.dossierTitle}>
+          <p class="vn-dossier__title" data-i18n="hero.dossierTitle">{h.dossierTitle}</p>
+          <ul class="vn-dossier__steps">
+            <li class="vn-dossier__step">
+              <span class="vn-dossier__check" aria-hidden="true">✓</span>
+              <span data-i18n="hero.dossierStep1">{h.dossierStep1}</span>
+            </li>
+            <li class="vn-dossier__step">
+              <span class="vn-dossier__check" aria-hidden="true">✓</span>
+              <span data-i18n="hero.dossierStep2">{h.dossierStep2}</span>
+            </li>
+            <li class="vn-dossier__step">
+              <span class="vn-dossier__check" aria-hidden="true">●</span>
+              <span data-i18n="hero.dossierStep3">{h.dossierStep3}</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>

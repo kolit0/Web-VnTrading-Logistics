@@ -1,0 +1,76 @@
+---
+import '../styles/layers.css';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+import '../styles/motion.css';
+import { dictionary } from '../i18n/dictionary';
+
+const esMeta = dictionary.es.meta;
+
+const schemaOrg = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'VN Trading and Logistics, LLC',
+  description: esMeta.description,
+  url: 'https://vntradinglogistics.com',
+  knowsLanguage: ['es', 'en'],
+  areaServed: ['Americas', 'Global'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Industrial Procurement & Logistics Services',
+    itemListElement: [
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Industrial Procurement & Brokerage' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Spare Parts & Components Supply' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Raw Materials Sourcing' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'International Logistics & Consolidation' } },
+    ],
+  },
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{esMeta.title}</title>
+    <meta name="description" content={esMeta.description} />
+    <meta name="theme-color" content="#F6F8FB" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VN Trading and Logistics, LLC" />
+    <meta property="og:title" content={esMeta.title} />
+    <meta property="og:description" content={esMeta.description} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Preload critical above-the-fold WOFF2 fonts only -->
+    <link
+      rel="preload"
+      href="/fonts/space-grotesk-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/plus-jakarta-sans-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+  </head>
+  <body>
+    <a href="#hero-heading" class="skip-link visually-hidden" data-i18n="nav.skipLink">
+      {dictionary.es.nav.skipLink}
+    </a>
+    <div id="scroll-progress" class="vn-scroll-progress" aria-hidden="true"></div>
+    <slot />
+  </body>
+</html>

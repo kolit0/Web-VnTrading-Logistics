@@ -1,0 +1,18 @@
+---
+interface Props {
+  metric: string;
+  label: string;
+  detail: string;
+  metricKey?: string;
+  labelKey?: string;
+  detailKey?: string;
+}
+
+const { metric, label, detail, metricKey, labelKey, detailKey } = Astro.props;
+---
+
+<div class="vn-kpi-cell">
+  <span class="vn-kpi-cell__metric" data-i18n={metricKey}>{metric}</span>
+  <strong class="vn-kpi-cell__label" data-i18n={labelKey}>{label}</strong>
+  <span class="vn-kpi-cell__detail" data-i18n={detailKey}>{detail}</span>
+</div>

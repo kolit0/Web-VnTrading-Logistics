@@ -1,0 +1,24 @@
+{
+  "name": "vn-trading-logistics-landing",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Awwwards-grade bilingual corporate landing page for VN Trading and Logistics, LLC",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/plus-jakarta-sans": "^5.2.5",
+    "@fontsource/space-grotesk": "^5.2.5",
+    "astro": "^5.5.0",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.2"
+  }
+}

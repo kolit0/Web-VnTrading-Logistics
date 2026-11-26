@@ -1,0 +1,58 @@
+@layer layout {
+  .vn-container {
+    inline-size: min(100% - 2.5rem, 85rem);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .vn-container {
+      inline-size: min(100% - 5rem, 85rem);
+    }
+  }
+
+  .vn-section {
+    padding-block: var(--space-section);
+    border-block-end: 1px solid var(--color-border-hairline);
+    position: relative;
+  }
+
+  .vn-section--surface {
+    background-color: var(--color-bg-surface);
+  }
+
+  .vn-section--canvas {
+    background-color: var(--color-bg-canvas);
+  }
+
+  /* Performance optimization for below-the-fold sections */
+  .vn-section--deferred {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 42rem;
+  }
+
+  .vn-footer-deferred {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 24rem;
+  }
+
+  .vn-section-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-base);
+    margin-block-end: var(--space-2xl);
+  }
+
+  .vn-h2 {
+    font-size: var(--text-h2);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    max-inline-size: 26ch;
+  }
+
+  .vn-lead {
+    font-size: var(--text-lead);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    max-inline-size: 62ch;
+  }
+}

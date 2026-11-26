@@ -1,0 +1,51 @@
+---
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit';
+  variant?: 'primary-cobalt' | 'secondary-outline' | 'emergency-emerald' | 'dark-white';
+  label: string;
+  i18nKey?: string;
+  id?: string;
+  class?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary-cobalt',
+  label,
+  i18nKey,
+  id,
+  class: className = '',
+} = Astro.props;
+---
+
+{
+  href ? (
+    <a href={href} id={id} class={`vn-btn vn-btn--${variant} ${className}`}>
+      <span data-i18n={i18nKey}>{label}</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path
+          d="M3.33331 8H12.6666M12.6666 8L8.00004 3.33337M12.6666 8L8.00004 12.6667"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </a>
+  ) : (
+    <button type={type} id={id} class={`vn-btn vn-btn--${variant} ${className}`}>
+      <span data-i18n={i18nKey}>{label}</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path
+          d="M3.33331 8H12.6666M12.6666 8L8.00004 3.33337M12.6666 8L8.00004 12.6667"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  )
+}

@@ -1,0 +1,54 @@
+---
+import BrandLogo from '../BrandLogo.astro';
+import ActionButton from '../ui/ActionButton.astro';
+import { dictionary } from '../../i18n/dictionary';
+
+const t = dictionary.es.nav;
+---
+
+<header id="site-header" class="vn-header">
+  <div class="vn-header__grid">
+    <a href="#hero-heading" class="vn-header__brand-cell" aria-label="VN Trading and Logistics, LLC — Inicio">
+      <BrandLogo variant="light-header" />
+    </a>
+
+    <nav class="vn-header__nav" aria-label="Navegación principal">
+      <a href="#quienes-somos" class="vn-header__nav-link" data-i18n="nav.about">{t.about}</a>
+      <a href="#cadena-suministro" class="vn-header__nav-link" data-i18n="nav.chain">{t.chain}</a>
+      <a href="#servicios" class="vn-header__nav-link" data-i18n="nav.services">{t.services}</a>
+      <a href="#mision-vision" class="vn-header__nav-link" data-i18n="nav.mission">{t.mission}</a>
+      <a href="#valores" class="vn-header__nav-link" data-i18n="nav.values">{t.values}</a>
+    </nav>
+
+    <div class="vn-header__actions">
+      <div class="vn-lang-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" class="vn-lang-btn" data-lang-btn="es" aria-pressed="true">ES</button>
+        <button type="button" class="vn-lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+
+      <ActionButton
+        href="#emergencias-rfq"
+        variant="primary-cobalt"
+        label={t.cta}
+        i18nKey="nav.cta"
+        class="vn-header__cta"
+      />
+
+      <button
+        id="drawer-open"
+        type="button"
+        class="vn-menu-trigger"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label={t.menuOpen}
+        data-i18n-aria="nav.menuOpen"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 17h12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

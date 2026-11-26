@@ -1,0 +1,64 @@
+---
+import ActionButton from '../ui/ActionButton.astro';
+import { dictionary } from '../../i18n/dictionary';
+
+const t = dictionary.es.nav;
+---
+
+<dialog id="mobile-drawer" class="vn-drawer" aria-labelledby="drawer-heading">
+  <div class="vn-drawer__sheet">
+    <div>
+      <div class="vn-drawer__top">
+        <span id="drawer-heading" class="vn-drawer__title" data-i18n="nav.menuTitle">{t.menuTitle}</span>
+        <button
+          id="drawer-close"
+          type="button"
+          class="vn-drawer__close"
+          aria-label={t.menuClose}
+          data-i18n-aria="nav.menuClose"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="vn-drawer__nav" aria-label="Navegación móvil">
+        <a href="#quienes-somos" class="vn-drawer__link">
+          <span data-i18n="nav.about">{t.about}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#cadena-suministro" class="vn-drawer__link">
+          <span data-i18n="nav.chain">{t.chain}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#servicios" class="vn-drawer__link">
+          <span data-i18n="nav.services">{t.services}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#mision-vision" class="vn-drawer__link">
+          <span data-i18n="nav.mission">{t.mission}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#valores" class="vn-drawer__link">
+          <span data-i18n="nav.values">{t.values}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="vn-drawer__footer">
+      <div class="vn-lang-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" class="vn-lang-btn" data-lang-btn="es" aria-pressed="true">ES</button>
+        <button type="button" class="vn-lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <ActionButton
+        href="#emergencias-rfq"
+        variant="primary-cobalt"
+        label={t.cta}
+        i18nKey="nav.cta"
+      />
+    </div>
+  </div>
+</dialog>
