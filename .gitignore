@@ -5,6 +5,11 @@ node_modules/
 dist/
 .astro/
 .output/
+*.zip
+
+# Local reference prototypes & scratch folders (not for deployment/repo)
+Prueba_VN/
+prueba_vn/
 
 # TypeScript
 *.tsbuildinfo
